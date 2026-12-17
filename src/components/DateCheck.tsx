@@ -7,16 +7,16 @@ export function DateCheck({ cutoffLabel }: { cutoffLabel: string }) {
   const limit = cutoffDate(cutoffLabel);
   const [value, setValue] = useState("");
   if (!limit) return null;
-  let answer = "";
-  if (value) answer = value <= limit ? "Yes. That date is yoshon." : "No. That date is too late. Do not use it.";
+  const early = value !== "" && value <= limit;
+  const answer = value ? (early ? "Yes. That date is yoshon." : "No. That date is too late. Do not use it.") : "";
   return (
-    <div className="date-check">
+    <div className="group date-check">
       <p className="cutoff">Yoshon if the date is on or before {cutoffLabel.replace(/^on or before /i, "")}</p>
-      <label>
+      <label className="date-field">
         Date on the box
         <input type="date" value={value} onChange={(event) => setValue(event.target.value)} />
       </label>
-      {answer && <p className={value <= limit ? "yes" : "no"}>{answer}</p>}
+      {answer ? <p className={early ? "answer yes" : "answer no"}>{answer}</p> : null}
     </div>
   );
 }

@@ -1,11 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Source_Sans_3 } from "next/font/google";
+import { Inter } from "next/font/google";
 import { BottomNav } from "@/components/BottomNav";
 import { InstallTip } from "@/components/InstallTip";
 import "./globals.css";
 
-const source = Source_Sans_3({ subsets: ["latin"], variable: "--font-source" });
-const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces" });
+const inter = Inter({ subsets: ["latin"], display: "swap", variable: "--font-inter" });
 
 export const metadata: Metadata = {
   applicationName: "Yoshon Tracker",
@@ -24,24 +23,26 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f4efe6" },
-    { media: "(prefers-color-scheme: dark)", color: "#14110e" },
+    { media: "(prefers-color-scheme: light)", color: "#F2F2F7" },
+    { media: "(prefers-color-scheme: dark)", color: "#000000" },
   ],
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body className={`${source.variable} ${fraunces.variable} antialiased`}>
-        <header className="px-4 pt-4">
-          <p className="serif text-2xl">Yoshon</p>
-        </header>
-        <main className="shell mx-auto max-w-lg px-4 py-4">
-          <InstallTip />
-          {children}
-        </main>
-        <BottomNav />
+    <html lang="en" className={inter.variable}>
+      <body className="antialiased">
+        <div className="app">
+          <main className="app-main">
+            <InstallTip />
+            {children}
+          </main>
+          <BottomNav />
+        </div>
       </body>
     </html>
   );

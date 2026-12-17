@@ -2,7 +2,12 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { oneSentence, productTitle, statusClass, statusLabel } from "@/lib/labels";
+import { Icon } from "@/components/Icons";
+import { LargeTitle } from "@/components/LargeTitle";
+import { SearchField } from "@/components/SearchField";
+import { SkeletonRows } from "@/components/SkeletonRows";
+import { StatusBadge, toneOf } from "@/components/status";
+import { oneSentence, productTitle, statusLabel } from "@/lib/labels";
 import type { CountryCode, YoshonStatus } from "@/lib/types";
 import { readWatchCountry } from "./LocationBar";
 
@@ -69,59 +74,85 @@ export function ProductExplorer({ initialCategory = "", title = "Products", intr
     return () => window.clearTimeout(handle);
   }, [q, country, category, status, season, unspecified, page]);
 
+  const subtitle = intro || (loading ? "Loading." : `${total} products.`);
+
   return (
-    <section className="space-y-4">
-      <div>
-        <h1 className="serif text-4xl">{title}</h1>
-        <p>{intro || (loading ? "Loading." : `${total} products.`)}</p>
-      </div>
-      <div className="grid gap-2 md:grid-cols-4">
-        <input className="field md:col-span-2" placeholder="Search by name" value={q} onChange={(event) => { setPage(1); setQ(event.target.value); }} />
-        <select className="field" value={country} onChange={(event) => { setPage(1); setCountry(event.target.value); }}>
-          <option value="">All countries</option>
-          <option value="US">United States</option>
-          <option value="CA">Canada</option>
-          <option value="OTHER">Other countries</option>
-        </select>
-        <select className="field" value={category} onChange={(event) => { setPage(1); setCategory(event.target.value); }}>
-          {["", "beer", "flour", "pasta", "cereal", "oats", "crackers", "bread", "cookies", "barley", "establishment"].map((value) => (
-            <option key={value} value={value}>{value || "All categories"}</option>
-          ))}
-        </select>
-        <select className="field" value={status} onChange={(event) => { setPage(1); setStatus(event.target.value); }}>
-          <option value="">Any answer</option>
-          <option value="always_yoshon">Yoshon</option>
-          <option value="yoshon_before_code">Check the date</option>
-          <option value="chodosh">Chodosh — avoid</option>
-          <option value="not_kosher">Not kosher</option>
-          <option value="unknown">Not confirmed</option>
-        </select>
-        <select className="field" value={season} onChange={(event) => { setPage(1); setSeason(event.target.value); }}>
-          <option value="current">Current 5787 season</option>
-          <option value="archived">Archived, not current</option>
-          <option value="all">Current and archived</option>
-        </select>
-        <label className="flex items-center gap-2 text-sm md:col-span-2">
-          <input type="checkbox" checked={unspecified} onChange={(event) => { setPage(1); setUnspecified(event.target.checked); }} />
-          Include products with no country listed
+    <LargeTitle title={title} subtitle={subtitle} back>
+      <SearchField
+        value={q}
+        onChange={(value) => {
+          setPage(1);
+          setQ(value);
+        }}
+        placeholder="Search by name"
+      />
+      <div className="group" style={{ marginTop: 16 }}>
+        <label className="select-row">
+          <span className="sr-only">All countries</span>
+          <select value={country} onChange={(event) => { setPage(1); setCountry(event.target.value); }}>
+            <option value="">All countries</option>
+            <option value="US">United States</option>
+            <option value="CA">Canada</option>
+            <option value="OTHER">Other countries</option>
+          </select>
+          <Icon name="chevron" size={14} />
+        </label>
+        <label className="select-row">
+          <span className="sr-only">All categories</span>
+          <select value={category} onChange={(event) => { setPage(1); setCategory(event.target.value); }}>
+            {["", "beer", "flour", "pasta", "cereal", "oats", "crackers", "bread", "cookies", "barley", "establishment"].map((value) => (
+              <option key={value} value={value}>{value || "All categories"}</option>
+            ))}
+          </select>
+          <Icon name="chevron" size={14} />
+        </label>
+        <label className="select-row">
+          <span className="sr-only">Any answer</span>
+          <select value={status} onChange={(event) => { setPage(1); setStatus(event.target.value); }}>
+            <option value="">Any answer</option>
+            <option value="always_yoshon">Yoshon</option>
+            <option value="yoshon_before_code">Check the date</option>
+            <option value="chodosh">Chodosh — avoid</option>
+            <option value="not_kosher">Not kosher</option>
+            <option value="unknown">Not confirmed</option>
+          </select>
+          <Icon name="chevron" size={14} />
+        </label>
+        <label className="select-row">
+          <span className="sr-only">Current 5787 season</span>
+          <select value={season} onChange={(event) => { setPage(1); setSeason(event.target.value); }}>
+            <option value="current">Current 5787 season</option>
+            <option value="archived">Archived, not current</option>
+            <option value="all">Current and archived</option>
+          </select>
+          <Icon name="chevron" size={14} />
+        </label>
+        <label className="row switch-row">
+          <span>Include products with no country listed</span>
+          <input className="switch" type="checkbox" checked={unspecified} onChange={(event) => { setPage(1); setUnspecified(event.target.checked); }} />
         </label>
       </div>
-      {error && <p>{error}</p>}
-      {!loading && rows.length === 0 && <p>Nothing matched. Treat an unlisted product as chodosh.</p>}
-      <div className="space-y-3">
+      {error ? <p className="note warn">{error}</p> : null}
+      {!loading && rows.length === 0 ? <p className="note plain">Nothing matched. Treat an unlisted product as chodosh.</p> : null}
+      {loading && rows.length === 0 ? <div style={{ marginTop: 16 }}><SkeletonRows label="Loading." /></div> : null}
+      <div className="group" style={{ marginTop: 16 }}>
         {rows.map((row) => (
-          <Link key={row.slug} href={`/products/${row.slug}`} className={`verdict block ${statusClass(row.status)}`}>
-            <strong>{statusLabel(row.status)}</strong>
-            <p>{productTitle(row.brand, row.name)}</p>
-            <p>{oneSentence(row.status, row.cutoffLabel, row.conditions)}</p>
+          <Link key={row.slug} href={`/products/${row.slug}`} className="row align-top">
+            <StatusBadge status={row.status} />
+            <span className="row-copy">
+              <span className="row-title">{productTitle(row.brand, row.name)}</span>
+              <span className={`row-status tone-${toneOf(row.status)}`}>{statusLabel(row.status)}</span>
+              <span className="row-note">{oneSentence(row.status, row.cutoffLabel, row.conditions)}</span>
+            </span>
+            <Icon name="chevron" size={14} />
           </Link>
         ))}
       </div>
-      <div className="flex items-center justify-between">
-        <button className="btn" type="button" disabled={page === 1} onClick={() => setPage((value) => value - 1)}>Previous</button>
-        <span className="text-sm text-[var(--muted)]">Page {page}</span>
-        <button className="btn" type="button" disabled={page * 24 >= total} onClick={() => setPage((value) => value + 1)}>Next</button>
+      <div className="pager">
+        <button type="button" disabled={page === 1} onClick={() => setPage((value) => value - 1)}>Previous</button>
+        <span>Page {page}</span>
+        <button type="button" disabled={page * 24 >= total} onClick={() => setPage((value) => value + 1)}>Next</button>
       </div>
-    </section>
+    </LargeTitle>
   );
 }

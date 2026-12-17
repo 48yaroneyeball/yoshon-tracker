@@ -1,7 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import { Icon } from "@/components/Icons";
+import { LargeTitle } from "@/components/LargeTitle";
+import { More } from "@/components/More";
+import { VerdictHero } from "@/components/status";
+import { codeSentence, productTitle } from "@/lib/labels";
 
 declare global {
   interface Window {
@@ -10,9 +15,6 @@ declare global {
     };
   }
 }
-import { useEffect, useRef, useState } from "react";
-import { More } from "@/components/More";
-import { codeSentence, productTitle } from "@/lib/labels";
 
 interface Match {
   slug: string;
@@ -42,7 +44,7 @@ interface LookupResponse {
 
 const HISTORY = "yoshon-scan-history";
 
-export function Scanner() {
+export function Scanner({ mode = null, embedded = false }: { mode?: string | null; embedded?: boolean }) {
   const [barcode, setBarcode] = useState("");
   const [codeText, setCodeText] = useState("");
   const [cameraOn, setCameraOn] = useState(false);
@@ -52,7 +54,6 @@ export function Scanner() {
   const [history, setHistory] = useState<{ at: string; barcode: string; codeText: string; title: string }[]>([]);
   const scannerRef = useRef<{ stop: () => Promise<void> } | null>(null);
   const regionId = "yoshon-camera";
-  const mode = useSearchParams().get("mode");
 
   useEffect(() => {
     try {
@@ -190,74 +191,112 @@ export function Scanner() {
   }
 
   const top = result?.matches[0];
-
   const tone = result?.verdict?.result === "yoshon" ? "yoshon" : "chodosh";
+  const subtitle = mode === "photo" ? "Photograph the date printed on the package." : "Allow the camera when your phone asks.";
 
-  return (
-    <div className="space-y-4">
-      <h1 className="serif text-4xl">Check</h1>
-      <p>{mode === "photo" ? "Photograph the date printed on the package." : "Allow the camera when your phone asks."}</p>
-      <div id={regionId} className={cameraOn ? "overflow-hidden rounded-2xl" : "hidden"} />
+  const scanControl = cameraOn ? (
+    <button className="row" type="button" onClick={() => void stopCamera()}>
+      <span className="badge red"><Icon name="xmark" size={16} /></span>
+      <span className="row-title">Stop camera</span>
+    </button>
+  ) : (
+    <button className="row" type="button" onClick={() => void startCamera()}>
+      <span className="badge blue"><Icon name="scan" size={16} /></span>
+      <span className="row-title">Scan barcode</span>
+      <Icon name="chevron" size={14} />
+    </button>
+  );
+
+  const barcodePhoto = (
+    <label className="row">
+      <span className="badge blue"><Icon name="camera" size={16} filled /></span>
+      <span className="row-title">Photo of the barcode</span>
+      <Icon name="chevron" size={14} />
+      <input className="hidden" type="file" accept="image/*" capture="environment" onChange={(event) => {
+        const file = event.target.files?.[0];
+        if (file) void onBarcodeFile(file);
+      }} />
+    </label>
+  );
+
+  const datePhoto = (
+    <label className="row">
+      <span className="badge orange"><Icon name="camera" size={16} filled /></span>
+      <span className="row-title">Photo of the date</span>
+      <Icon name="chevron" size={14} />
+      <input className="hidden" type="file" accept="image/*" capture="environment" onChange={(event) => {
+        const file = event.target.files?.[0];
+        if (file) void onLotPhoto(file);
+      }} />
+    </label>
+  );
+
+  const body = (
+    <div>
+      {embedded ? <p className="subtitle">{subtitle}</p> : null}
+      <div id={regionId} className={cameraOn ? "camera-frame" : "hidden"} />
       <div id="yoshon-file-reader" className="hidden" />
-      {cameraOn ? (
-        <button className="action secondary" type="button" onClick={() => void stopCamera()}>Stop camera</button>
-      ) : (
-        <button className="action" type="button" onClick={() => void startCamera()}>Scan barcode</button>
-      )}
-      <label className="action secondary">
-        Photo of the barcode
-        <input className="hidden" type="file" accept="image/*" capture="environment" onChange={(event) => {
-          const file = event.target.files?.[0];
-          if (file) void onBarcodeFile(file);
-        }} />
-      </label>
-      <label className="action secondary">
-        Photo of the date
-        <input className="hidden" type="file" accept="image/*" capture="environment" onChange={(event) => {
-          const file = event.target.files?.[0];
-          if (file) void onLotPhoto(file);
-        }} />
-      </label>
-      <input className="field w-full" value={barcode} onChange={(event) => setBarcode(event.target.value)} placeholder="Or type the barcode" inputMode="numeric" />
-      <input className="field w-full" value={codeText} onChange={(event) => setCodeText(event.target.value)} placeholder="Or type the date" />
-      <button className="action" type="button" onClick={() => void lookup()} disabled={Boolean(busy)}>Look up</button>
-      {busy && <p>{busy}</p>}
-      {error && <p>{error}</p>}
+      <div className="group">
+        {mode === "photo" ? datePhoto : scanControl}
+        {mode === "photo" ? scanControl : barcodePhoto}
+        {mode === "photo" ? barcodePhoto : datePhoto}
+      </div>
+      <div className="group" style={{ marginTop: 16 }}>
+        <input className="field" value={barcode} onChange={(event) => setBarcode(event.target.value)} placeholder="Or type the barcode" inputMode="numeric" autoComplete="off" />
+        <input className="field" value={codeText} onChange={(event) => setCodeText(event.target.value)} placeholder="Or type the date" autoComplete="off" />
+      </div>
+      <button className="btn primary wide" type="button" onClick={() => void lookup()} disabled={Boolean(busy)}>Look up</button>
+      {busy ? <p className="note">{busy}</p> : null}
+      {error ? <p className="note warn">{error}</p> : null}
 
-      {result && (
-        <article className={`verdict ${tone}`}>
-          <strong>{result.verdict?.result === "yoshon" ? "Yoshon" : result.verdict?.result === "chodosh" ? "Chodosh — avoid" : "Not confirmed"}</strong>
-          <p>{codeSentence(result.verdict?.result)}</p>
-          {top && <p>{productTitle(top.brand, top.name)}</p>}
-          {top?.cutoffLabel && <p>{top.cutoffLabel}</p>}
-          {!top && <p>No saved product matched this code.</p>}
-          <More label="Sources">
-            {result.openFoodFacts && <p>{result.openFoodFacts.brand} {result.openFoodFacts.name}</p>}
-            {result.offError && <p>{result.offError}</p>}
-            {top && (
-              <>
-                <p>{top.rule}</p>
-                {top.codeHint && <p>{top.codeHint}</p>}
-                {top.conditions && <p>{top.conditions}</p>}
-                <p>{result.verdict?.detail}</p>
-                <p><a className="underline" href={top.sourceUrl}>{top.primarySource}</a></p>
-                <p>Checked {top.lastVerified}. <Link className="underline" href={`/products/${top.slug}`}>Full entry</Link></p>
-              </>
-            )}
-            <p>{result.note}</p>
+      {result ? (
+        <div className="block">
+          <VerdictHero
+            tone={tone}
+            label={result.verdict?.result === "yoshon" ? "Yoshon" : result.verdict?.result === "chodosh" ? "Chodosh — avoid" : "Not confirmed"}
+            sentence={codeSentence(result.verdict?.result)}
+            name={top ? productTitle(top.brand, top.name) : undefined}
+          />
+          {top?.cutoffLabel ? <p className="note">{top.cutoffLabel}</p> : null}
+          {!top ? <p className="note plain">No saved product matched this code.</p> : null}
+          <div className="group">
+            <More label="Sources">
+              {result.openFoodFacts ? <p>{result.openFoodFacts.brand} {result.openFoodFacts.name}</p> : null}
+              {result.offError ? <p>{result.offError}</p> : null}
+              {top ? (
+                <>
+                  <p>{top.rule}</p>
+                  {top.codeHint ? <p>{top.codeHint}</p> : null}
+                  {top.conditions ? <p>{top.conditions}</p> : null}
+                  <p>{result.verdict?.detail}</p>
+                  <p><a href={top.sourceUrl}>{top.primarySource}</a></p>
+                  <p>Checked {top.lastVerified}. <Link href={`/products/${top.slug}`}>Full entry</Link></p>
+                </>
+              ) : null}
+              <p>{result.note}</p>
+            </More>
+          </div>
+        </div>
+      ) : null}
+
+      {history.length > 0 ? (
+        <div className="group" style={{ marginTop: 16 }}>
+          <More label="Recent checks">
+            <ul>
+              {history.map((item) => (
+                <li key={item.at}>{item.title}</li>
+              ))}
+            </ul>
           </More>
-        </article>
-      )}
-
-      {history.length > 0 && (
-        <More label="Recent checks">
-          <ul className="space-y-2">
-            {history.map((item) => (
-              <li key={item.at}>{item.title}</li>
-            ))}
-          </ul>
-        </More>
-      )}
+        </div>
+      ) : null}
     </div>
+  );
+
+  if (embedded) return body;
+  return (
+    <LargeTitle title="Check" subtitle={subtitle} back>
+      {body}
+    </LargeTitle>
   );
 }

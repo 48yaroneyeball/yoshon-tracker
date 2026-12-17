@@ -35,10 +35,10 @@ export function InstallTip() {
   return (
     <aside className="install-tip">
       <p>{ios ? "Add Yoshon to your home screen: tap Share, then Add to Home Screen." : "Add Yoshon to your home screen so it opens like an app."}</p>
-      <div className="chip-row">
-        {promptEvent && (
+      <div className="install-actions">
+        {promptEvent ? (
           <button className="btn primary" type="button" onClick={() => void promptEvent.prompt().then(dismiss)}>Install</button>
-        )}
+        ) : null}
         <button className="btn" type="button" onClick={dismiss}>Not now</button>
       </div>
     </aside>

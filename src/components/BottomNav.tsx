@@ -18,8 +18,8 @@ export function BottomNav() {
       {TABS.map((tab) => {
         const active = tab.href === "/" ? pathname === "/" : pathname.startsWith(tab.href);
         return (
-          <Link key={tab.href} href={tab.href} data-active={active}>
-            <Icon name={tab.icon} size={22} />
+          <Link key={tab.href} href={tab.href} data-active={active} aria-current={active ? "page" : undefined}>
+            <Icon name={tab.icon} size={25} filled={active} />
             <span>{tab.label}</span>
           </Link>
         );

@@ -1,10 +1,10 @@
 import { Suspense } from "react";
-import { Scanner } from "@/components/Scanner";
+import { ScanScreen } from "@/components/ScanScreen";
 
 export default function ScanPage() {
   return (
-    <Suspense fallback={<p>Opening the checker.</p>}>
-      <Scanner />
+    <Suspense fallback={<p className="note">Opening the checker.</p>}>
+      <ScanScreen />
     </Suspense>
   );
 }

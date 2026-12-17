@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { Segmented } from "@/components/Segmented";
 
 export type WatchCountry = "US" | "CA" | "BOTH";
 
@@ -60,7 +61,8 @@ export function LocationBar() {
     };
   }, []);
 
-  function choose(next: WatchCountry) {
+  function choose(next: string) {
+    if (next !== "US" && next !== "CA" && next !== "BOTH") return;
     localStorage.setItem(KEY, next);
     localStorage.setItem(SOURCE, "manual");
     setCountry(next);
@@ -68,12 +70,15 @@ export function LocationBar() {
   }
 
   return (
-    <div className="chip-row" aria-label="Store country">
-      {(["US", "CA", "BOTH"] as WatchCountry[]).map((option) => (
-        <button key={option} className={`btn ${country === option ? "primary" : ""}`} onClick={() => choose(option)} type="button">
-          {option === "BOTH" ? "Both" : option === "US" ? "US" : "Canada"}
-        </button>
-      ))}
-    </div>
+    <Segmented
+      label="Store country"
+      value={country}
+      onChange={choose}
+      options={[
+        { value: "US", label: "United States" },
+        { value: "CA", label: "Canada" },
+        { value: "BOTH", label: "Both" },
+      ]}
+    />
   );
 }

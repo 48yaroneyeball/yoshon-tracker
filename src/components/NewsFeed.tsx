@@ -1,7 +1,11 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { Icon } from "@/components/Icons";
 import { More } from "@/components/More";
+import { SearchField } from "@/components/SearchField";
+import { Segmented } from "@/components/Segmented";
+import { SkeletonRows } from "@/components/SkeletonRows";
 import type { NewsItem } from "@/lib/types";
 import { readWatchCountry, type WatchCountry } from "./LocationBar";
 
@@ -24,6 +28,7 @@ export function NewsFeed() {
   const [topic, setTopic] = useState("");
   const [lastSeen, setLastSeen] = useState("");
   const [notify, setNotify] = useState(false);
+  const [q, setQ] = useState("");
 
   async function load(refresh = false) {
     setLoading(true);
@@ -57,12 +62,14 @@ export function NewsFeed() {
   }, []);
 
   const visible = useMemo(() => {
+    const query = q.trim().toLowerCase();
     return items.filter((item) => {
       if (country && country !== "BOTH" && item.country !== country && item.country !== "BOTH") return false;
       if (topic && !item.topics.includes(topic)) return false;
+      if (query && !`${item.title} ${item.source}`.toLowerCase().includes(query)) return false;
       return true;
     });
-  }, [items, country, topic]);
+  }, [items, country, topic, q]);
 
   const fresh = visible.filter((item) => lastSeen && item.publishedAt > lastSeen);
 
@@ -78,46 +85,76 @@ export function NewsFeed() {
   }, [fresh, notify]);
 
   return (
-    <section className="space-y-3">
-      <p>{loading ? "Checking for news." : fresh.length ? `${fresh.length} new since you last looked.` : "No new headlines since you last looked."}</p>
-      <div className="chip-row">
-        <button className="btn" type="button" onClick={() => load(true)}>Check now</button>
-        <button className="btn" type="button" onClick={() => {
-          const stamp = new Date().toISOString();
-          localStorage.setItem(SEEN, stamp);
-          setLastSeen(stamp);
-        }}>Mark seen</button>
-        <button className="btn" type="button" onClick={async () => {
-          if (typeof Notification === "undefined") return;
-          const permission = await Notification.requestPermission();
-          setNotify(permission === "granted");
-        }}>{notify ? "Alerts on" : "Phone alerts"}</button>
+    <section>
+      <SearchField value={q} onChange={setQ} placeholder="Search" label="Search" />
+      <p className="note plain">
+        {loading ? "Checking for news." : fresh.length ? `${fresh.length} new since you last looked.` : "No new headlines since you last looked."}
+      </p>
+      <div className="group">
+        <button className="row action-text" type="button" onClick={() => load(true)}>
+          <span className="row-title">Check now</span>
+        </button>
+        <button
+          className="row action-text"
+          type="button"
+          onClick={() => {
+            const stamp = new Date().toISOString();
+            localStorage.setItem(SEEN, stamp);
+            setLastSeen(stamp);
+          }}
+        >
+          <span className="row-title">Mark seen</span>
+        </button>
+        <button
+          className="row action-text"
+          type="button"
+          onClick={async () => {
+            if (typeof Notification === "undefined") return;
+            const permission = await Notification.requestPermission();
+            setNotify(permission === "granted");
+          }}
+        >
+          <span className="row-title">{notify ? "Alerts on" : "Phone alerts"}</span>
+        </button>
       </div>
-      <div className="chip-row">
-        {(["", "US", "CA", "BOTH"] as const).map((option) => (
-          <button key={option || "auto"} className={`btn ${country === option || (option === "" && !country) ? "primary" : ""}`} type="button" onClick={() => setCountry(option)}>
-            {option === "" ? "Saved" : option === "BOTH" ? "Both" : option === "US" ? "US" : "Canada"}
-          </button>
-        ))}
+      <Segmented
+        label="Headlines"
+        value={country}
+        onChange={(value) => setCountry(value as WatchCountry | "")}
+        options={[
+          { value: "", label: "Saved" },
+          { value: "US", label: "US" },
+          { value: "CA", label: "Canada" },
+          { value: "BOTH", label: "Both" },
+        ]}
+      />
+      <div className="group" style={{ marginTop: 16 }}>
+        <More label="More filters">
+          <select className="field" value={topic} onChange={(event) => setTopic(event.target.value)}>
+            {TOPICS.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+          </select>
+        </More>
       </div>
-      <More label="More filters">
-        <select className="field w-full" value={topic} onChange={(event) => setTopic(event.target.value)}>
-          {TOPICS.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-        </select>
-      </More>
-      {errors.length > 0 && <p>{errors[0]}</p>}
-      {!loading && visible.length === 0 && <p>No yoshon headlines right now.</p>}
-      <div className="space-y-3">
-        {visible.map((item) => {
+      {errors.length > 0 ? <p className="note warn">{errors[0]}</p> : null}
+      {!loading && visible.length === 0 ? <p className="note plain">No yoshon headlines right now.</p> : null}
+      {loading && items.length === 0 ? <SkeletonRows label="Checking for news." /> : null}
+      <div className="stack" style={{ marginTop: 16 }}>
+        {visible.map((item, index) => {
           const isNew = Boolean(lastSeen && item.publishedAt > lastSeen);
           return (
-            <article key={item.id} className="card p-4">
-              {isNew && <p className="font-bold text-[var(--chodosh)]">New</p>}
-              <a href={item.url} className="text-xl font-bold underline" target="_blank" rel="noreferrer">{item.title}</a>
+            <article key={`${item.id}-${index}`} className="group">
+              <a href={item.url} className="row align-top" target="_blank" rel="noreferrer">
+                <span className={isNew ? "badge red" : "badge blue"}><Icon name="bell" size={16} filled /></span>
+                <span className="row-copy">
+                  {isNew ? <span className="row-status tone-chodosh">New</span> : null}
+                  <span className="row-title">{item.title}</span>
+                </span>
+                <Icon name="chevron" size={14} />
+              </a>
               <More label="Sources">
                 <p>{item.source}</p>
                 <p>{Number.isNaN(+new Date(item.publishedAt)) ? "Date unavailable" : new Date(item.publishedAt).toLocaleString()}</p>
-                {checkedAt && <p>Feed checked {new Date(checkedAt).toLocaleString()}.</p>}
+                {checkedAt ? <p>Feed checked {new Date(checkedAt).toLocaleString()}.</p> : null}
               </More>
             </article>
           );

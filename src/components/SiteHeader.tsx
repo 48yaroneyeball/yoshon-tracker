@@ -16,17 +16,31 @@ const LINKS = [
 export function SiteHeader() {
   const pathname = usePathname();
   return (
-    <header className="sticky top-0 z-20 border-b border-[var(--line)] bg-[#f7f1e7]/90 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl flex-col gap-3 px-4 py-3 md:flex-row md:items-center md:justify-between">
-        <Link href="/" className="flex items-baseline gap-3">
-          <span className="serif text-2xl tracking-tight">Yoshon Tracker</span>
-          <span className="text-sm text-[var(--muted)]">5787 · US & Canada</span>
+    <header style={{ position: "sticky", top: 0, zIndex: 20, background: "var(--bar)", backdropFilter: "blur(20px)", borderBottom: "0.5px solid var(--separator)" }}>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center", justifyContent: "space-between", padding: "12px 16px" }}>
+        <Link href="/" style={{ fontSize: 22, fontWeight: 700, letterSpacing: "-0.02em" }}>
+          Yoshon Tracker <span style={{ fontSize: 13, fontWeight: 500, color: "var(--secondary)" }}>5787 · US & Canada</span>
         </Link>
-        <nav className="flex gap-1 overflow-x-auto pb-1">
+        <nav style={{ display: "flex", gap: 4, overflowX: "auto" }}>
           {LINKS.map(([href, label]) => {
             const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
             return (
-              <Link key={href} href={href} data-active={active} className="navlink text-sm">
+              <Link
+                key={href}
+                href={href}
+                data-active={active}
+                style={{
+                  minHeight: 44,
+                  display: "inline-flex",
+                  alignItems: "center",
+                  padding: "0 10px",
+                  borderRadius: 10,
+                  fontSize: 14,
+                  fontWeight: 600,
+                  color: active ? "#fff" : "var(--label)",
+                  background: active ? "var(--blue)" : "transparent",
+                }}
+              >
                 {label}
               </Link>
             );
