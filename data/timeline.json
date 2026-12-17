@@ -1,0 +1,77 @@
+{
+  "generatedAt": "2026-11-18T23:53:18+00:00",
+  "events": [
+    {
+      "date": "2024-05-16",
+      "title": "Project Chodosh says the Guide to Chodosh is closing",
+      "summary": "The Herman family wrote that Project Chodosh, begun by Rabbi Yoseph Herman, would not continue under his active involvement the next season, and that kashrus organizations had said they would publish chodosh information.",
+      "country": "BOTH",
+      "topic": "agency-announcements",
+      "source": "Project Chodosh mailing-list note, 16 May 2024",
+      "url": "https://lists.projectgenesis.org/pipermail/chodosh/2024-May/000539.html"
+    },
+    {
+      "date": "2026-08-24",
+      "title": "Some US flours reported chodosh",
+      "summary": "yoshon.com’s site news says some flours were already chodosh as of 24 Aug 2026. The 1 Nov 2026 USA cutoff chart gives general wheat flour, wheat kernels, wheat germ, and wheat bran a packing cutoff of 24 Aug 2026.",
+      "country": "US",
+      "topic": "season-cutoffs",
+      "source": "yoshon.com homepage news, and the USA cutoff chart revised 1 Nov 2026",
+      "url": "https://yoshon.com/"
+    },
+    {
+      "date": "2026-09-01",
+      "title": "Catalog entries from this date count as current",
+      "summary": "The 11 Nov 2026 Yoshon.com newsletter says the season has started and that anything on the site “Updated As Of” 1 Sep 2026 or later is current. The homepage carries the same notice.",
+      "country": "BOTH",
+      "topic": "season-cutoffs",
+      "source": "YN Newsletter vol. 9 issue 3 (11 Nov 2026) and yoshon.com homepage",
+      "url": "https://yoshon.b-cdn.net/wp-content/uploads/2026/11/YNNewsletterVol9Issue3-Kislev5787.pdf"
+    },
+    {
+      "date": "2026-09-12",
+      "title": "Rosh Hashanah 5787",
+      "summary": "Computed with @hebcal/core: 1 Tishrei 5787 falls on 12 Sep 2026. This is the civil start of the Hebrew year 5787, not the chodosh cutoff. Chodosh follows the omer of Nisan, not Rosh Hashanah.",
+      "country": "BOTH",
+      "topic": "calendar",
+      "source": "@hebcal/core HDate(1, Tishrei, 5787)",
+      "url": "https://www.hebcal.com/"
+    },
+    {
+      "date": "2026-10-30",
+      "title": "COR Canada Yoshon Update #1",
+      "summary": "COR published a Canada-only update of flour, oat, cereal, pasta, barley, and establishment information. The PDF does not contain a beer section.",
+      "country": "CA",
+      "topic": "agency-announcements",
+      "source": "COR Canada Yoshon Update #1, 30 Oct 2026, linked from yoshon.com",
+      "url": "https://yoshon.b-cdn.net/wp-content/uploads/2026/10/CORCanadaYoshonUpdate-10-30-26.pdf"
+    },
+    {
+      "date": "2026-11-01",
+      "title": "USA general cutoff chart revised",
+      "summary": "Tentative barley-malt and barley-malt beer packing cutoff: 31 Dec 2026. The chart is for the USA only and says wheat or other-grain beers may be earlier. Dates with an asterisk are marked tentative.",
+      "country": "US",
+      "topic": "season-cutoffs",
+      "source": "5787 General Chodosh Cut-Off Start Date Chart, revised 1 Nov 2026",
+      "url": "https://yoshon.b-cdn.net/wp-content/uploads/2026/11/GeneralChodoshDatesUpdated-11-1-26.pdf"
+    },
+    {
+      "date": "2026-11-04",
+      "title": "5787 beers and flours lists, MK Canada products, Star-K quick reference",
+      "summary": "yoshon.com posted the 5787 Yoshon Beers List and Flours List. The same day’s newsletter records an MK of Canada product update. Star-K’s quick reference of the same date says beer is yoshon until the end of 2026.",
+      "country": "BOTH",
+      "topic": "products",
+      "source": "yoshon.com updates and YN Newsletter vol. 9 issue 3",
+      "url": "https://yoshon.com/updates-downloads/"
+    },
+    {
+      "date": "2026-11-11",
+      "title": "Yoshon.com newsletter, 1 Kislev 5787",
+      "summary": "The newsletter (vol. 9, issue 3) says most of the catalog is updated, repeats the 1 Sep 2026 currency rule, and asks readers not to use AI for date codes or halachic opinions.",
+      "country": "BOTH",
+      "topic": "agency-announcements",
+      "source": "YN Newsletter vol. 9 issue 3, 11 Nov 2026 / 1 Kislev 5787",
+      "url": "https://yoshon.b-cdn.net/wp-content/uploads/2026/11/YNNewsletterVol9Issue3-Kislev5787.pdf"
+    }
+  ]
+}

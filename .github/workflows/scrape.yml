@@ -1,0 +1,34 @@
+name: Refresh yoshon lists
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Daily. During the post-Pesach season, run this by hand more often.
+    - cron: "0 13 * * *"
+
+permissions:
+  contents: write
+
+jobs:
+  scrape:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install poppler
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - name: Scrape
+        run: python3 scripts/scrape.py
+      - name: Commit data changes
+        run: |
+          git config user.name "yoshon-tracker"
+          git config user.email "yoshon-tracker@users.noreply.github.com"
+          git add data
+          if git diff --cached --quiet; then
+            echo "No data changes"
+          else
+            git commit -m "Update yoshon lists"
+            git push
+          fi

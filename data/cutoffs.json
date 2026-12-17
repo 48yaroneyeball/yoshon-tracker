@@ -1,0 +1,244 @@
+{
+  "generatedAt": "2026-11-18T23:53:18+00:00",
+  "sourceUrl": "https://yoshon.b-cdn.net/wp-content/uploads/2026/11/GeneralChodoshDatesUpdated-11-1-26.pdf",
+  "cutoffs": [
+    {
+      "id": "cutoff-a7a10169a0",
+      "name": "Barley, raw or in products, excluding barley malt",
+      "country": "US",
+      "grain": [
+        "barley"
+      ],
+      "status": "yoshon_before_code",
+      "rule": "Packing date on or before 15 Oct 2026 (10 15 26), Julian 288, year code 6 or 26.",
+      "season": "5787",
+      "sourceUrl": "https://yoshon.b-cdn.net/wp-content/uploads/2026/11/GeneralChodoshDatesUpdated-11-1-26.pdf",
+      "source": "yoshon.com 5787 General Chodosh Cut-Off Start Date Chart, revised 1 Nov 2026. The chart is titled for the USA only.",
+      "tentative": false
+    },
+    {
+      "id": "cutoff-9a7ee256f5",
+      "name": "Oats, raw, oat flour, and other oat products",
+      "country": "US",
+      "grain": [
+        "oats"
+      ],
+      "status": "yoshon_before_code",
+      "rule": "Packing date on or before 1 Oct 2026 (10 01 26), Julian 274, year code 6 or 26. General Mills oat-only cereals: 14 Oct 2026. Quaker oat-only cereals: 11 Oct 2026. Post oat-only cereals: 1 Oct 2026.",
+      "season": "5787",
+      "sourceUrl": "https://yoshon.b-cdn.net/wp-content/uploads/2026/11/GeneralChodoshDatesUpdated-11-1-26.pdf",
+      "source": "yoshon.com 5787 General Chodosh Cut-Off Start Date Chart, revised 1 Nov 2026. The chart is titled for the USA only.",
+      "tentative": false
+    },
+    {
+      "id": "cutoff-35120aa008",
+      "name": "Fresh daily-baked wheat items",
+      "country": "US",
+      "grain": [
+        "wheat"
+      ],
+      "status": "yoshon_before_code",
+      "rule": "Must be purchased on or before 11 Sep 2026.",
+      "season": "5787",
+      "sourceUrl": "https://yoshon.b-cdn.net/wp-content/uploads/2026/11/GeneralChodoshDatesUpdated-11-1-26.pdf",
+      "source": "yoshon.com 5787 General Chodosh Cut-Off Start Date Chart, revised 1 Nov 2026. The chart is titled for the USA only.",
+      "tentative": false
+    },
+    {
+      "id": "cutoff-3f036848c8",
+      "name": "Soft packaged baked wheat items",
+      "country": "US",
+      "grain": [
+        "wheat"
+      ],
+      "status": "yoshon_before_code",
+      "rule": "Must be purchased on or before 1 Oct 2026.",
+      "season": "5787",
+      "sourceUrl": "https://yoshon.b-cdn.net/wp-content/uploads/2026/11/GeneralChodoshDatesUpdated-11-1-26.pdf",
+      "source": "yoshon.com 5787 General Chodosh Cut-Off Start Date Chart, revised 1 Nov 2026. The chart is titled for the USA only.",
+      "tentative": false
+    },
+    {
+      "id": "cutoff-07baf3378d",
+      "name": "Products containing wheat, except the chart’s exceptions",
+      "country": "US",
+      "grain": [
+        "wheat"
+      ],
+      "status": "yoshon_before_code",
+      "rule": "Packing date on or before 1 Oct 2026, Julian 274.",
+      "season": "5787",
+      "sourceUrl": "https://yoshon.b-cdn.net/wp-content/uploads/2026/11/GeneralChodoshDatesUpdated-11-1-26.pdf",
+      "source": "yoshon.com 5787 General Chodosh Cut-Off Start Date Chart, revised 1 Nov 2026. The chart is titled for the USA only.",
+      "tentative": false
+    },
+    {
+      "id": "cutoff-309cbe8df6",
+      "name": "General wheat flour whose brand is not listed on the site",
+      "country": "US",
+      "grain": [
+        "wheat"
+      ],
+      "status": "yoshon_before_code",
+      "rule": "Packing date on or before 24 Aug 2026, Julian 236.",
+      "season": "5787",
+      "sourceUrl": "https://yoshon.b-cdn.net/wp-content/uploads/2026/11/GeneralChodoshDatesUpdated-11-1-26.pdf",
+      "source": "yoshon.com 5787 General Chodosh Cut-Off Start Date Chart, revised 1 Nov 2026. The chart is titled for the USA only.",
+      "tentative": false
+    },
+    {
+      "id": "cutoff-9ddd23bf8d",
+      "name": "Cake and pastry flour",
+      "country": "US",
+      "grain": [
+        "wheat"
+      ],
+      "status": "always_yoshon",
+      "rule": "Status on this chart: Yoshon.",
+      "season": "5787",
+      "sourceUrl": "https://yoshon.b-cdn.net/wp-content/uploads/2026/11/GeneralChodoshDatesUpdated-11-1-26.pdf",
+      "source": "yoshon.com 5787 General Chodosh Cut-Off Start Date Chart, revised 1 Nov 2026. The chart is titled for the USA only.",
+      "tentative": false
+    },
+    {
+      "id": "cutoff-614801b277",
+      "name": "Wheat kernels or berries, wheat germ, wheat bran",
+      "country": "US",
+      "grain": [
+        "wheat"
+      ],
+      "status": "yoshon_before_code",
+      "rule": "Packing date on or before 24 Aug 2026.",
+      "season": "5787",
+      "sourceUrl": "https://yoshon.b-cdn.net/wp-content/uploads/2026/11/GeneralChodoshDatesUpdated-11-1-26.pdf",
+      "source": "yoshon.com 5787 General Chodosh Cut-Off Start Date Chart, revised 1 Nov 2026. The chart is titled for the USA only.",
+      "tentative": false
+    },
+    {
+      "id": "cutoff-900e781ab4",
+      "name": "Wheat starch from the USA or Canada",
+      "country": "US",
+      "grain": [
+        "wheat"
+      ],
+      "status": "always_yoshon",
+      "rule": "Status on this chart: Yoshon.",
+      "season": "5787",
+      "sourceUrl": "https://yoshon.b-cdn.net/wp-content/uploads/2026/11/GeneralChodoshDatesUpdated-11-1-26.pdf",
+      "source": "yoshon.com 5787 General Chodosh Cut-Off Start Date Chart, revised 1 Nov 2026. The chart is titled for the USA only.",
+      "tentative": false
+    },
+    {
+      "id": "cutoff-e50225b8d6",
+      "name": "Soy sauce and teriyaki with wheat",
+      "country": "US",
+      "grain": [
+        "wheat"
+      ],
+      "status": "always_yoshon",
+      "rule": "Status on this chart: Yoshon.",
+      "season": "5787",
+      "sourceUrl": "https://yoshon.b-cdn.net/wp-content/uploads/2026/11/GeneralChodoshDatesUpdated-11-1-26.pdf",
+      "source": "yoshon.com 5787 General Chodosh Cut-Off Start Date Chart, revised 1 Nov 2026. The chart is titled for the USA only.",
+      "tentative": false
+    },
+    {
+      "id": "cutoff-3119050b81",
+      "name": "Pasta and noodles",
+      "country": "US",
+      "grain": [
+        "wheat"
+      ],
+      "status": "yoshon_before_code",
+      "rule": "Packing date on or before 9 Sep 2026, Julian 252.",
+      "season": "5787",
+      "sourceUrl": "https://yoshon.b-cdn.net/wp-content/uploads/2026/11/GeneralChodoshDatesUpdated-11-1-26.pdf",
+      "source": "yoshon.com 5787 General Chodosh Cut-Off Start Date Chart, revised 1 Nov 2026. The chart is titled for the USA only.",
+      "tentative": false
+    },
+    {
+      "id": "cutoff-f623ee87dc",
+      "name": "Matzo, matzo meal, winter wheat, bulgur, gefilte fish made with matzo meal or potato starch",
+      "country": "US",
+      "grain": [
+        "wheat"
+      ],
+      "status": "always_yoshon",
+      "rule": "Status on this chart: Yoshon.",
+      "season": "5787",
+      "sourceUrl": "https://yoshon.b-cdn.net/wp-content/uploads/2026/11/GeneralChodoshDatesUpdated-11-1-26.pdf",
+      "source": "yoshon.com 5787 General Chodosh Cut-Off Start Date Chart, revised 1 Nov 2026. The chart is titled for the USA only.",
+      "tentative": false
+    },
+    {
+      "id": "cutoff-330ab424b5",
+      "name": "Pure 100% spelt, bulgur, and rye from North America",
+      "country": "US",
+      "grain": [
+        "rye"
+      ],
+      "status": "always_yoshon",
+      "rule": "The chart says these are winter crops and are always yoshon.",
+      "season": "5787",
+      "sourceUrl": "https://yoshon.b-cdn.net/wp-content/uploads/2026/11/GeneralChodoshDatesUpdated-11-1-26.pdf",
+      "source": "yoshon.com 5787 General Chodosh Cut-Off Start Date Chart, revised 1 Nov 2026. The chart is titled for the USA only.",
+      "tentative": false
+    },
+    {
+      "id": "cutoff-80de70acc0",
+      "name": "General Mills cereals with wheat only, Kashi wheat-only cereals, Post cereals made with wheat flour only",
+      "country": "US",
+      "grain": [
+        "wheat"
+      ],
+      "status": "always_yoshon",
+      "rule": "Status on this chart: Yoshon.",
+      "season": "5787",
+      "sourceUrl": "https://yoshon.b-cdn.net/wp-content/uploads/2026/11/GeneralChodoshDatesUpdated-11-1-26.pdf",
+      "source": "yoshon.com 5787 General Chodosh Cut-Off Start Date Chart, revised 1 Nov 2026. The chart is titled for the USA only.",
+      "tentative": false
+    },
+    {
+      "id": "cutoff-9a3540d940",
+      "name": "Malt-O-Meal Golden Puffs and Post Golden Crisp puffed wheat",
+      "country": "US",
+      "grain": [
+        "wheat"
+      ],
+      "status": "yoshon_before_code",
+      "rule": "Best-by date on or before 1 Oct 2026.",
+      "season": "5787",
+      "sourceUrl": "https://yoshon.b-cdn.net/wp-content/uploads/2026/11/GeneralChodoshDatesUpdated-11-1-26.pdf",
+      "source": "yoshon.com 5787 General Chodosh Cut-Off Start Date Chart, revised 1 Nov 2026. The chart is titled for the USA only.",
+      "tentative": false
+    },
+    {
+      "id": "cutoff-f61439dc06",
+      "name": "Products containing malt (malt, barley malt, malt syrup, or barley malt extract)",
+      "country": "US",
+      "grain": [
+        "barley"
+      ],
+      "status": "yoshon_before_code",
+      "rule": "Tentative packing date on or before 31 Dec 2026, Julian 365. The chart marks this date with an asterisk.",
+      "season": "5787",
+      "sourceUrl": "https://yoshon.b-cdn.net/wp-content/uploads/2026/11/GeneralChodoshDatesUpdated-11-1-26.pdf",
+      "source": "yoshon.com 5787 General Chodosh Cut-Off Start Date Chart, revised 1 Nov 2026. The chart is titled for the USA only.",
+      "tentative": true
+    },
+    {
+      "id": "cutoff-b112b424a6",
+      "name": "Beer made from barley malt only",
+      "country": "US",
+      "grain": [
+        "barley"
+      ],
+      "status": "yoshon_before_code",
+      "rule": "Tentative packing date on or before 31 Dec 2026. The chart says this does not apply to beers made from wheat or other grain, which may have an earlier date.",
+      "season": "5787",
+      "sourceUrl": "https://yoshon.b-cdn.net/wp-content/uploads/2026/11/GeneralChodoshDatesUpdated-11-1-26.pdf",
+      "source": "yoshon.com 5787 General Chodosh Cut-Off Start Date Chart, revised 1 Nov 2026. The chart is titled for the USA only.",
+      "tentative": true
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "generatedAt": "2026-11-18T23:53:18+00:00",
+  "primaryHostAttempt": {
+    "url": "https://yashan.com",
+    "ok": false,
+    "note": "DNS resolved (54.179.117.50) but HTTPS did not return a page: URLError: <urlopen error _ssl.c:983: The handshake operation timed out>",
+    "dns": [
+      "54.179.117.50"
+    ]
+  },
+  "yoshonCom": {
+    "url": "https://yoshon.com/",
+    "robots": "User-agent * allows crawling except /cgi-bin/, /wp-admin/, and one plugin JSON file.",
+    "catalogProducts": 2297,
+    "currentCatalogRule": "2026-09-01"
+  },
+  "counts": {
+    "all": 2398,
+    "current": 2054,
+    "archived": 344,
+    "byStatusCurrent": {
+      "always_yoshon": 892,
+      "yoshon_before_code": 1138,
+      "chodosh": 4,
+      "unknown": 20
+    },
+    "byCountryCurrent": {
+      "US": 216,
+      "CA": 244,
+      "BOTH": 9,
+      "OTHER": 262,
+      "UNSPECIFIED": 1323
+    },
+    "currentBeer": 19
+  },
+  "agencyNotes": {
+    "OU": "Pas Yisroel PDF linked by yoshon.com. Header says as of Elul 5786. Used only as a name cross-check.",
+    "Star-K": "Quick Reference Guide dated 4 Nov 2026. General beer line used.",
+    "cRc": "Establishment PDF hosted by yoshon.com, printed 14 Sep 2026. The cRc consumer site content-signal allows reference use. No packaged-beer list.",
+    "COR": "Update #1, 30 Oct 2026. Canada only. No beer lines.",
+    "MK": "Products update, 4 Nov 2026. No beer lines.",
+    "OK": "robots.txt allows crawl with delay 10. No yoshon product list was downloaded. Israel beer rows require an OK symbol because the yoshon.com list says so, not because OK published that list here.",
+    "Kof-K": "No yoshon product list was retrieved."
+  }
+}
